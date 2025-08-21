@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operation Manual - Technical Quiz</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Inlander', sans-serif;
+    color: white;
+    background: radial-gradient(circle at center, #0d0221, #1a0552, #2f0743, #5f0a87);
+}
+
+/* Canvas covers background */
+canvas {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Event Card */
+.card {
+    position: relative;
+    z-index: 1;
+    height: auto; /* prevent fixed height overflow */
+    max-width: 700px;
+    margin: 50px auto;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 20px 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(65, 105, 225, 0.7);
+    text-align: center;
+    backdrop-filter: blur(5px);
+    box-sizing: border-box;
+}
+
+/* Headings */
+.Operation-manual-heading {
+    font-size: 2rem;
+    text-transform: uppercase;
+    color: #ffd6ff;
+}
+.technical-quiz-heading {
+    font-size: 1.6rem;
+    color: #eb0aeb;
+}
+.day-date-events-heading {
+    font-size: 1.2rem;
+    color: #ec8fec;
+}
+
+.description-eventdetails {
+    font-size: 1.7rem;
+    color: #eb0aeb;
+
+}
+
+/* Description & Rules */
+.card p {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #e6e6ff;
+}
+.card ul {
+    list-style: disc;
+    text-align: left;
+    display: inline-block;
+    margin-top: 10px;
+    color: #d9b3ff;
+}
+
+/* Coordinators */
+/* Coordinators */
+.coordinators {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+}
+
+.coordinator {
+    text-align: center;
+}
+
+/* Default (Laptop/Desktop view) */
+.coordinator img {
+    width: 150px; /* reduced from 180px for better balance */
+    height: 150px;
+    border-radius: 8px; /* square with slightly rounded corners */
+    border: 2px solid #add8ff;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.coordinator img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px #add8ff;
+}
+
+.coordinator p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+}
+
+/* Back Button */
+.back-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 25px;
+    border-radius: 8px;
+    background: linear-gradient(45deg, #4169E1, #800080);
+    color: white;
+    text-decoration: none;
+    margin-bottom: 5px;
+    font-weight: bold;
+    transition: 0.3s;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+.back-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #800080;
+}
+
+/* Tablet & below */
+@media (max-width: 768px) {
+    .card {
+        margin: 20px;
+        padding: 15px;
+    }
+    .Operation-manual-heading {
+        font-size: 1.5rem;
+    }
+    .technical-quiz-heading {
+        font-size: 1.2rem;
+    }
+    .description-eventdetails {
+        font-size: 1.2rem;
+    }
+    .card p, .card ul {
+        font-size: 0.9rem;
+    }
+    .back-btn {
+        padding: 8px 20px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .card {
+        margin: 15px;
+        padding: 12px;
+    }
+    .Operation-manual-heading {
+        font-size: 1.3rem;
+    }
+    .technical-quiz-heading {
+        font-size: 1rem;
+    }
+    .description-eventdetails {
+        font-size: 1rem;
+    }
+    .card p, .card ul {
+        font-size: 0.85rem;
+    }
+    .back-btn {
+        display: block;
+        width: 100%;
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<canvas id="space"></canvas>
+
+<div class="card">
+    <div>
+    <h1 class="Operation-manual-heading">OPERATION MANUAL</h1>
+    <h2 class="technical-quiz-heading">DANCE O'MANIA</h2>
+    <h3 class="day-date-events-heading">Day 2 - 10:15 To 12:00 </h3>
+    <h2 class="description-eventdetails">DESCRIPTION</h2>
+    
+    <p>
+        The Dance Event at Mech Forge 25 provides a vibrant stage for students to express their passв, talent, and creativity through movement. Celebrating rhythm, culture, and performance, it encourages self-expression, confidence, and artistic excellence in a spirited and energetic atmosphere. 
+    </p>
+    <h3 class="description-eventdetails">STANDARD OPERATION PROTOCOL</h3>
+    <ul>
+        <li>Participation can be solo, duo, or group (maximum & members per group).</li>
+        <li>Audio tracks must be submitted in MP3 format at least 1 day before the event.</li>
+        <li>Price distribution will be separately given for solo and group     </li>
+        <li>Judging will be based on creativity. expressions, energy, and stage presence.</li>
+        <li>Vulgar or inappropriate moves, lyrics, or gestures will lead to disqualification.</li>
+        <li>The decision of the judges will be final and cannot be changed</li>
+    </ul>
+
+    </div>
+
+<a href="index.html#mechforge-events-section" class="back-btn">BACK</a>
+<a href="index.html#register-section-card-container" class="back-btn">Register Now</a>
+</div>
+
+<script>
+const canvas = document.getElementById("space");
+const ctx = canvas.getContext("2d");
+
+let stars = [];
+let width, height;
+
+function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+    createStars(200); // regenerate so stars fill new space
+}
+
+
+window.addEventListener("resize", resize);
+resize();
+
+function createStars(count) {
+    stars = [];
+    for (let i = 0; i < count; i++) {
+        stars.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            size: Math.random() * 2,
+            speedX: (Math.random() - 0.5) * 0.5,
+            speedY: (Math.random() - 0.5) * 0.5,
+            color: Math.random() > 0.5 ? "#4169E1" : "#800080"
+        });
+    }
+}
+
+function drawStars() {
+    for (let star of stars) {
+        ctx.fillStyle = star.color;
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+        ctx.fill();
+        star.x += star.speedX;
+        star.y += star.speedY;
+
+        // Wrap-around effect with smooth re-entry
+        if (star.x < -star.size) star.x = width + star.size;
+        if (star.x > width + star.size) star.x = -star.size;
+        if (star.y < -star.size) star.y = height + star.size;
+        if (star.y > height + star.size) star.y = -star.size;
+    }
+}
+
+
+function animate() {
+    ctx.clearRect(0, 0, width, height);
+    drawStars();
+    requestAnimationFrame(animate);
+}
+
+createStars(200);
+animate();
+</script>
+
+</body>
+</html>
